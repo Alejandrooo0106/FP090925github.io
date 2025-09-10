@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para mi cachetona preciosa ❤</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --minnie-red:#e41e2b;
+      --minnie-black:#111111;
+      --minnie-cream:#fff7f7;
+      --gold:#e7c77f;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:#2b2b2b;
+      background:
+        radial-gradient(circle at 25px 25px, rgba(0,0,0,.06) 3px, transparent 4px) 0 0/50px 50px,
+        radial-gradient(circle at 12px 12px, rgba(0,0,0,.03) 2px, transparent 3px) 0 0/24px 24px,
+        var(--minnie-cream);
+      overflow-x:hidden;
+    }
+
+    .hearts{position:fixed; inset:0; pointer-events:none; z-index:1;}
+    .heart{position:absolute; width:12px; height:12px; transform:rotate(45deg); opacity:.6; animation:floatUp var(--dur) linear forwards;}
+    .heart:before,.heart:after{content:""; position:absolute; width:12px; height:12px; border-radius:50%; background:var(--minnie-red);} 
+    .heart{background:var(--minnie-red);} 
+    .heart:before{left:-6px} .heart:after{top:-6px}
+    @keyframes floatUp{to{transform:translateY(-120vh) rotate(45deg); opacity:0}}
+
+    section{position:relative; z-index:2}
+    .full-center{min-height:100vh; display:grid; place-items:center; text-align:center; padding:32px}
+
+    .intro-card{
+      background: #fff; border-radius:28px; padding:36px 28px; max-width:880px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.12);
+      border: 4px solid var(--minnie-red);
+      position:relative; isolation:isolate;
+    }
+    .intro-card:before{
+      content:""; position:absolute; inset:12px; border-radius:22px; border:2px dashed var(--minnie-red); opacity:.6;
+    }
+    .intro-title{font-size: clamp(28px, 5vw, 48px); line-height:1.1; margin:0 0 10px; color:var(--minnie-black);}
+    .intro-sub{margin:0; font-weight:400; opacity:.85}
+
+    /* Minnie button */
+    .minnie-btn {
+      position: relative;
+      margin: 30px auto;
+      width: 140px;
+      height: 140px;
+      background: var(--minnie-black);
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      display: grid;
+      place-items: center;
+      transition: transform .2s ease, box-shadow .3s ease;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .3);
+      animation: pulse 1.5s infinite;
+    }
+    .minnie-btn:before,
+    .minnie-btn:after {
+      content: "";
+      position: absolute;
+      background: var(--minnie-black);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      top: -28px;
+    }
+    .minnie-btn:before { left: -10px; }
+    .minnie-btn:after { right: -10px; }
+    .minnie-btn .label {
+      position: absolute;
+      bottom: -50px;
+      color: var(--minnie-black);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .minnie-btn:hover { transform: translateY(-3px) scale(1.05); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .hide{display:none}
+
+    .navbar{position:sticky; top:0; z-index:5; backdrop-filter: blur(8px); background:rgba(255,255,255,.7); border-bottom:2px dashed var(--minnie-red);}
+    .navbar-inner{max-width:1100px; margin:auto; padding:10px 16px; display:flex; gap:14px; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .brand .dot{width:14px; height:14px; background:var(--minnie-black); border-radius:50%; position:relative}
+    .brand .dot:before,.brand .dot:after{content:""; position:absolute; width:8px; height:8px; background:var(--minnie-red); border-radius:50%}
+    .brand .dot:before{left:-5px; top:-5px} .brand .dot:after{right:-5px; top:-5px}
+
+    .container{max-width:1100px; margin:auto; padding:24px 18px}
+    .h1{font-size: clamp(24px, 4.5vw, 42px); margin:10px 0 6px; color:var(--minnie-black)}
+    .lead{font-size:clamp(14px, 2.5vw, 18px); opacity:.9}
+
+    .card{background:#fff; border:2px solid var(--minnie-red); border-radius:24px; box-shadow:0 12px 28px rgba(0,0,0,.08); overflow:hidden}
+    .card .content{padding:22px}
+
+    .grid{display:grid; gap:18px}
+    .grid-2{grid-template-columns:repeat(auto-fit, minmax(260px,1fr))}
+
+    .figure{position:relative; overflow:hidden}
+    .figure img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.03)}
+    .figure .caption{position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.55); color:#fff; padding:8px 12px; border-radius:999px; font-size:14px}
+
+    .tag{display:inline-flex; align-items:center; gap:8px; background:var(--minnie-red); color:#fff; padding:6px 12px; border-radius:999px; font-weight:600}
+
+    .fade-in{opacity:0; transform:translateY(10px); animation:fadeIn .8s ease forwards}
+    .fade-in.delay-1{animation-delay:.25s}
+    .fade-in.delay-2{animation-delay:.5s}
+    .fade-in.delay-3{animation-delay:.75s}
+    @keyframes fadeIn{to{opacity:1; transform:none}}
+
+    .footer{padding:30px; text-align:center; color:#444}
+
+    .couple{display:grid; grid-template-columns: 1.1fr 1.3fr; gap:22px; align-items:center}
+    @media (max-width: 900px){.couple{grid-template-columns:1fr}}
+
+    ul.heart-list{list-style:none; padding-left:0}
+    ul.heart-list li{position:relative; padding-left:26px; margin:8px 0}
+    ul.heart-list li:before{content:"❤"; position:absolute; left:0; top:0; color:var(--minnie-red)}
+
+    /* Carta font */
+    .carta-text {
+      font-family: "Great Vibes", cursive;
+      font-size: 22px;
+      line-height: 1.8;
+    }
+
+    /* Volumen */
+    .volume-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10;
+      background: rgba(255,255,255,0.9);
+      border: 2px solid var(--minnie-red);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .volume-control input[type="range"] {
+      width: 100px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <!-- INTRO -->
+  <section id="intro" class="full-center">
+    <div class="intro-card fade-in">
+      <h1 class="intro-title">Los <span style="color:var(--minnie-red)">22 meses</span> más felices de mi vida</h1>
+      <p class="intro-sub">Gracias por ser mi novia y por cada momento que compartimos. Esta paginita es solo para ti ❤️</p>
+
+      <button id="openBtn" class="minnie-btn" aria-label="Abrir carta">
+        <span class="label">Abrir</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <section id="main" class="hide" role="main" aria-live="polite">
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="brand"><span class="dot"></span> Para mi cachetona preciosa</div>
+        <span class="tag">22 meses ❤</span>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header class="card fade-in">
+        <div class="content">
+          <h2 class="h1">Mi novia, la más hermosa</h2>
+          <p class="lead">Eres la niña de mis ojos: una niña preciosa con cachetitos lindos que me derriten. Tu sonrisa ilumina mis días y tu carita hermosa es mi lugar favorito. Gracias por existir, mi princesa.</p>
+        </div>
+      </header>
+
+      <!-- Fotos -->
+      <div class="grid grid-2" style="margin-top:18px">
+        <figure class="card figure fade-in delay-1">
+          <img src="assets/foto1.jpg" alt="Mi niña hermosa con tiara y flores" />
+          <figcaption class="caption">Mi niña brilla como una princesa</figcaption>
+        </figure>
+        <figure class="card figure fade-in delay-2">
+          <img src="assets/foto2.jpg" alt="Mi niña en vestido celeste sobre el puente" />
+          <figcaption class="caption">La princesa de mi historia</figcaption>
+        </figure>
+      </div>
+
+      <!-- Mensaje largo con imagen -->
+      <section class="card fade-in delay-3 carta-text" style="display:flex; flex-wrap:wrap; align-items:center; gap:20px; text-align:justify; max-width:1100px; margin:40px auto; padding:30px;">
+        <div style="flex:1; min-width:300px;">
+          <h2 style="color:var(--minnie-red); font-size:32px; margin-bottom:18px; text-align:center;">
+            💌 Mi cachetona hermosa 💌
+          </h2>
+          <p>
+            Hoy celebramos 22 meses juntos y no puedo evitar sentirme la persona más feliz y afortunada del mundo por tenerte en mi vida. Cada día que pasa a tu lado me doy cuenta de lo increíble que eres, de lo mucho que significas para mí y de lo bendecido que estoy de poder llamarte mi niña.
+          </p>
+          <p>
+            Desde el primer momento en que llegaste, cambiaste mi mundo de la mejor manera posible. Con tu ternura, tu alegría y esa carita tan hermosa que nunca dejo de admirar, lograste conquistarme por completo. Eres esa niña preciosa que me roba suspiros, sonrisas y pensamientos a cada instante. Mi cachetona linda, tú eres mi razón de sonreír incluso en los días más grises.
+          </p>
+          <p>
+            Quiero agradecerte por estos 22 meses de amor, paciencia, apoyo y comprensión. Gracias por estar conmigo en cada momento, por compartir tu vida conmigo y por hacerme sentir tan amado. A tu lado aprendí que el amor verdadero existe y que puede sentirse en cada mirada, en cada palabra y en cada abrazo que compartimos.
+          </p>
+          <p>
+            Te amo demasiado, con una fuerza que no se puede medir ni explicar, pero que sí se puede sentir en lo profundo de mi corazón. No me canso de decirlo: eres lo mejor que me ha pasado, mi niña hermosa, mi cachetoncita preciosa.
+          </p>
+          <p style="font-weight:bold; color:var(--minnie-red); text-align:center; font-size:24px;">
+            ❤️ Feliz mes 22, mi amor ❤️<br>
+            Soy demasiado feliz contigo, y siempre lo seré, porque tú eres mi todo.
+          </p>
+        </div>
+        <div style="flex:1; min-width:280px; text-align:center;">
+          <img src="assets/losdos.png" alt="Los dos juntitos" style="max-width:100%; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,.25);" />
+          <figcaption class="caption">Los dos</figcaption>
+        </div>
+      </section>
+
+      <!-- Razones -->
+      <section class="card fade-in" style="margin-top:22px">
+        <div class="content">
+          <h3 style="margin-top:0">Motivos por los que te amo</h3>
+          <ul class="heart-list">
+            <li>Tu carita hermosa y esos cachetitos que amo</li>
+            <li>Cómo me miras y haces paz en mi corazón</li>
+            <li>Tu ternura, tu alegría y tu forma de cuidar de mí</li>
+            <li>Porque contigo todo se siente posible</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="footer">Con amor, siempre tuyo ❤</footer>
+    </div>
+  </section>
+
+  <audio id="bgm" src="assets/musica.mp3" loop preload="auto"></audio>
+
+  <!-- Control de volumen -->
+  <div class="volume-control">
+    🔊 Volumen
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+  </div>
+
+  <script>
+    const btn = document.getElementById('openBtn');
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('main');
+    const bgm = document.getElementById('bgm');
+    const volumeSlider = document.getElementById('volumeSlider');
+
+    btn.addEventListener('click', async () => {
+      intro.classList.add('hide');
+      main.classList.remove('hide');
+      try{ await bgm.play(); }catch(e){ console.log('Autoplay bloqueado'); }
+    });
+
+    volumeSlider.addEventListener('input', () => {
+      bgm.volume = volumeSlider.value;
+    });
+
+    const heartsC = document.querySelector('.hearts');
+    function spawnHeart(){
+      const h = document.createElement('span'); h.className='heart';
+      const size = Math.random()*10+8;
+      h.style.width = h.style.height = size + 'px';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.bottom = '-20px';
+      h.style.setProperty('--dur', (Math.random()*4+6) + 's');
+      heartsC.appendChild(h);
+      setTimeout(()=> h.remove(), 12000);
+    }
+    setInterval(spawnHeart, 500);
+
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); }});
+    }, {threshold: .18});
+    document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
